@@ -5,7 +5,7 @@
 > **Master plan:** Bengali blueprint approved on 2026-12-14 (see conversation / docs/PRD.md).
 > **Status legend:** ⬜ pending · 🔄 in progress · ✅ done · ⏸️ blocked
 
-## Current status: M0 — Project initialization 🔄
+## Current status: M1 DONE — next up: M2 (Research workspace) ⬜
 
 ---
 
@@ -22,19 +22,41 @@
 - [x] .gitignore + .env.example ✅
 - [x] Initial commit ✅ (2026-12-14)
 
-**M0 DONE — next up: M1 (Foundation & authentication)**
+### M1 — Foundation & authentication (3–4 days) — ✅ 2026-12-14
+- [x] PostgreSQL 16.16 + pgvector 0.6.0 in WSL (Ubuntu-24.04); DB `researchlab`, user `researchlab` ✅
+- [x] `apps/web`: Next.js 15 App Router, TypeScript strict, Tailwind, ESLint ✅
+- [x] `packages/config` (Zod env validation), `packages/database` (Drizzle + 2 migrations), `packages/auth` (Better Auth + organization plugin) ✅
+- [x] Sign-in / sign-up / dashboard pages, `/api/auth/[...all]` route ✅
+- [x] Unit tests (4, config), lint, typecheck, production build — all pass ✅
+- [x] Auth smoke test 13/13 pass: `apps/web/scripts/smoke-auth.sh` ✅
+- [ ] shadcn/ui — **not installed yet** (forms use plain Tailwind; add in M2 when UI components are needed)
+- [ ] Tenant-isolation tests on real data — deferred to M2/M11 (no tenant-scoped tables exist yet)
 
-### M1 session kickoff notes (for next agent)
-- Run `pnpm install` at root; create `apps/web` (Next.js App Router + TS strict + Tailwind + shadcn/ui) and `packages/database`, `packages/auth`, `packages/config`, `packages/validation`.
-- Needs a local/dev PostgreSQL — confirm connection string before starting migrations.
-- Follow AGENTS.md workflow: plan first, implement only M1 scope, tests + lint + typecheck + build, then update this file.
+**Known limitations**
+- No "create personal organization" hook on the server. The sign-up *page* calls `organization.create` from the client; API sign-ups get no organization.
+- PostgreSQL autostart at Windows logon could not be registered (needed admin rights). After a reboot run `scripts\start-db.bat`.
+- WSL shuts the distro down when idle, which stops Postgres mid-work. Keep a `wsl -d Ubuntu-24.04 -u root -e bash -c "sleep infinity"` process running during a session.
+- EDB's Windows PostgreSQL installer download returns 403, so the native Windows install was abandoned for WSL.
+- Smoke runs left 3 `smoke*@example.com` users + 3 orgs in the dev DB (harmless test data).
 
-### M1 — Foundation & authentication (3–4 days) — ⬜
-- Next.js App Router, TypeScript strict, Tailwind, shadcn/ui
-- PostgreSQL + Drizzle ORM, migration tooling
-- Better Auth, organizations, session management
-- Zod env validation, shared config
-- Unit + integration tests, lint/typecheck/build
+**How to run**
+```
+scripts\start-db.bat                                   # after reboot
+copy apps\web\.env.local (already present, git-ignored) # DATABASE_URL / BETTER_AUTH_SECRET / BETTER_AUTH_URL
+pnpm install
+pnpm --filter @researchlab/database db:migrate
+pnpm --filter web dev                                  # http://localhost:3000
+```
+Smoke test (needs the app on port 3000 = BETTER_AUTH_URL): `pnpm --filter web build && pnpm --filter web start`, then in another shell `bash apps/web/scripts/smoke-auth.sh`.
+
+### M2 session kickoff notes (for next agent)
+- Branch `feat/workspace`. Follow AGENTS.md: plan first, implement only M2 scope.
+- Create `packages/validation` for shared Zod schemas; add tables `research_projects`, `project_members`, `project_notes`, `research_questions`, `research_hypotheses`, activity (per docs/DATABASE.md), all scoped to `organization_id`.
+- Server-side helper to resolve current user's organization (Better Auth org plugin) and enforce membership on every project query/API.
+- Install shadcn/ui here. Reusable API error envelope per docs/API.md; cross-org access must return 404.
+- Add DB-level integration tests (tenant isolation) — the DB is available via `DATABASE_URL` in `apps/web/.env.local`.
+
+### M1 — Foundation & authentication (3–4 days) — see "M1 DONE" block above
 
 ### M2 — Research workspace (2–3 days) — ⬜
 - Dashboard, project CRUD, settings
