@@ -1,0 +1,17 @@
+{
+  "name": "researchlab",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:generate": "pnpm --filter @researchlab/database db:generate",
+    "db:migrate": "pnpm --filter @researchlab/database db:migrate",
+    "db:studio": "pnpm --filter @researchlab/database db:studio"
+  }
+}
