@@ -6,9 +6,15 @@ out/
 coverage/
 *.log
 .env
-.env.local
-.env*.local
+.env.*
+!.env.example
 .DS_Store
+data/
+storage/
+packages/database/checkdb.cjs
+packages/database/apply0003.cjs
+packages/database/.apply_migration.mjs
+.check_tables.cjs
 .turbo/
 vite*.cache/
 playwright-report/

@@ -8,16 +8,26 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "smoke:auth": "bash scripts/smoke-auth.sh"
+    "smoke:auth": "bash scripts/smoke-auth.sh",
+    "test": "vitest run tests"
   },
   "dependencies": {
+    "@researchlab/academic": "workspace:*",
     "@researchlab/auth": "workspace:*",
     "@researchlab/config": "workspace:*",
     "@researchlab/database": "workspace:*",
+    "@researchlab/evidence": "workspace:*",
+    "@researchlab/storage": "workspace:*",
+    "@researchlab/validation": "workspace:*",
+    "@types/ioredis": "^5.0.0",
+    "@upstash/redis": "^1.41.1",
     "better-auth": "^1.7.30",
+    "drizzle-orm": "^0.38.0",
+    "ioredis": "^5.11.1",
     "next": "15.5.29",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "zod": "^3.24.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

@@ -9,9 +9,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
-    "typecheck": "tsc --noEmit",
-    "lint": "echo no lint",
-    "test": "echo no tests"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@researchlab/config": "workspace:*",

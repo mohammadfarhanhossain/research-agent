@@ -15,6 +15,48 @@
       "when": 1797226733728,
       "tag": "0001_amused_toxin",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797228650273,
+      "tag": "0002_cloudy_dormammu",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797237351813,
+      "tag": "0003_paper_library",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797237351813,
+      "tag": "0004_evidence",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797237351813,
+      "tag": "0005_manuscript",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797237351813,
+      "tag": "0006_review_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797237351813,
+      "tag": "0007_audit_log",
+      "breakpoints": true
     }
   ]
 }
