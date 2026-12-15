@@ -134,6 +134,43 @@ pnpm --filter web start        # Production (after build)
 3. Configure environment variables
 4. Deploy
 
+### Free-tier deployment (small user base, no card)
+Runs entirely on free plans; suitable for a demo/small team (5–10 users).
+
+1. **Database — Neon (free):** create a project, enable the `pgvector`
+   extension, run all migrations (`pnpm --filter @researchlab/database db:migrate`
+   with the Neon pooled `DATABASE_URL`), and copy the pooled connection
+   string. Neon free (0.5 GB) is enough for the relational data.
+2. **Web — Vercel (free / Hobby):** import this GitHub repo
+   (production branch: `feat/workspace`), set **Root Directory** to
+   `apps/web` (`apps/web/vercel.json` pins the Next.js framework;
+   Vercel detects the pnpm workspace root for installs). Deploy.
+3. **Environment variables (Vercel dashboard → Settings → Environment Variables):**
+   - `DATABASE_URL` — Neon pooled connection string (required)
+   - `BETTER_AUTH_SECRET` — long random secret (required)
+   - `BETTER_AUTH_URL` — `https://<your-app>.vercel.app` (required;
+     update if a custom domain is added)
+   - `BETTER_AUTH_TRUSTED_ORIGINS` — extra origins if needed
+   - `UPSTASH_REDIS_URL` + `UPSTASH_REDIS_TOKEN` — Upstash Redis free tier
+     (enables rate limiting + the workflow queue from the web tier;
+     without them rate limiting falls back to in-memory)
+   - `OPENAI_API_KEY` — optional (AI features degrade to offline/tools-only
+     without it)
+   - `STORAGE_PROVIDER=local` on Vercel (serverless filesystem is
+     ephemeral — uploaded papers will not persist across deploys/restarts;
+     set `STORAGE_PROVIDER=r2` with the `R2_*` variables for durability)
+4. **Worker:** background workflows need the long-running
+   `apps/worker` process, which Vercel's serverless free tier cannot host.
+   Options: deploy the worker as a free Render web service
+   (`pnpm --filter @researchlab/worker start`, same env vars incl. Redis)
+   with the caveat that free services spin down when idle and wake on
+   traffic (queued jobs then process in bursts), or simply leave the
+   worker off for the demo — all synchronous web features (projects,
+   papers, evidence, manuscripts, reviews) work without it.
+5. **Health check:** after deploy, `GET /api/health` should return
+   `healthy` with database `up` (Redis may report `not_configured` on a
+   minimal setup, which is non-fatal).
+
 ### Docker
 ```dockerfile
 FROM node:22-alpine
