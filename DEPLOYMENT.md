@@ -1,4 +1,4 @@
-# ResearchLab AI — Production Deployment Guide
+# Research Agent — Production Deployment Guide
 
 ## Overview
 This monorepo contains a research workspace platform with:

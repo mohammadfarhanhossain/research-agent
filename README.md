@@ -1,4 +1,4 @@
-# ResearchLab AI
+# Research Agent
 
 An AI-powered academic research workspace with evidence-grounded writing and human-controlled (human-in-the-loop) workflows. Starts as a personal research assistant, architected to evolve into a multi-tenant SaaS.
 

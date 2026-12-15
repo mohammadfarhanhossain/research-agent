@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-zinc-950 text-zinc-50">
       <div className="text-center">
-        <h1 className="text-3xl font-bold">ResearchLab AI</h1>
+        <h1 className="text-3xl font-bold">Research Agent</h1>
         <p className="mt-3 text-zinc-400">
           Evidence-grounded academic research workspace.
         </p>

@@ -1,4 +1,4 @@
-# ResearchLab AI — Development Plan & Tracker
+# Research Agent — Development Plan & Tracker
 
 > AI-powered academic research workspace with evidence-grounded writing and human-in-the-loop workflows.
 > Personal MVP → future multi-tenant SaaS.

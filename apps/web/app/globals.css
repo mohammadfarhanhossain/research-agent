@@ -12,11 +12,11 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* This app's surfaces are light-only (bg-white / bg-zinc-* throughout),
+   so text must stay dark regardless of the OS color scheme. A real dark
+   theme needs token-based surfaces everywhere — tracked in plan.md. */
+:root {
+  color-scheme: light;
 }
 
 body {

@@ -32,7 +32,7 @@ export default function SignInPage() {
     <div className="min-h-screen flex items-center justify-center bg-zinc-50">
       <div className="w-full max-w-sm rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
         <h1 className="text-xl font-semibold">Sign in</h1>
-        <p className="mt-1 text-sm text-zinc-500">ResearchLab AI — research workspace</p>
+        <p className="mt-1 text-sm text-zinc-500">Research Agent — research workspace</p>
         <form onSubmit={onSubmit} className="mt-6 space-y-4">
           <div>
             <label className="text-sm font-medium" htmlFor="email">Email</label>

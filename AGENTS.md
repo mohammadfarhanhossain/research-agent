@@ -1,7 +1,7 @@
-# ResearchLab AI — Engineering Instructions
+# Research Agent — Engineering Instructions
 
 ## Project Goal
-Build ResearchLab AI, a human-in-the-loop academic research
+Build Research Agent, a human-in-the-loop academic research
 workspace that supports the complete research lifecycle.
 
 The product starts as a personal research assistant and must

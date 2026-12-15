@@ -1,15 +1,15 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { eq, and } from "drizzle-orm";
 
-type ResearchLabDb = typeof import("@researchlab/database");
+type ResearchAgentDb = typeof import("@researchlab/database");
 
 const DATABASE_URL = process.env.TEST_DATABASE_URL;
 // Integration test: runs only when TEST_DATABASE_URL points at a real test DB.
 const describeDb = DATABASE_URL ? describe : describe.skip;
 
-let mod: ResearchLabDb;
-let db: ResearchLabDb["db"];
-let pool: ResearchLabDb["pool"];
+let mod: ResearchAgentDb;
+let db: ResearchAgentDb["db"];
+let pool: ResearchAgentDb["pool"];
 
 const projectIds: string[] = [];
 const orgIds: string[] = [];

@@ -103,5 +103,5 @@ async function shutdown() {
 process.on("SIGINT", shutdown);
 process.on("SIGTERM", shutdown);
 
-console.log("ResearchLab worker started");
+console.log("Research Agent worker started");
 console.log(`Concurrency: ${worker.opts.concurrency}`);

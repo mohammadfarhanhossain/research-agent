@@ -1,4 +1,4 @@
-# PRD — ResearchLab AI
+# PRD — Research Agent
 
 An AI-powered academic research workspace with evidence-grounded writing and human-in-the-loop workflows.
 
