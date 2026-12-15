@@ -9,8 +9,8 @@ coverage/
 .env.*
 !.env.example
 .DS_Store
-data/
-storage/
+/data/
+/storage/
 packages/database/checkdb.cjs
 packages/database/apply0003.cjs
 packages/database/.apply_migration.mjs
