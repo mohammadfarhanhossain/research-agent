@@ -1,0 +1,33 @@
+# Render Blueprint for the Research Agent background worker.
+# The web tier deploys on Vercel (see vercel.json + DEPLOYMENT.md); this
+# Blueprint covers only the long-running BullMQ worker, which serverless
+# hosting cannot run. Apply via Render dashboard -> New -> Blueprint ->
+# select this repo. Free-plan caveats: the worker spins down when idle
+# (queued jobs process in bursts on wake) and requests may hit cold
+# starts. For always-on processing use a paid instance or a VPS.
+services:
+  - type: worker
+    name: research-agent-worker
+    runtime: node
+    plan: free
+    buildCommand: corepack enable && pnpm install --frozen-lockfile
+    startCommand: pnpm --filter @researchlab/worker start
+    envVars:
+      # Same values as the Vercel web service. Set them in the Render
+      # dashboard (sync: false = prompted at apply time, never committed).
+      - key: DATABASE_URL
+        sync: false
+      # Required by @researchlab/config validation even though the worker
+      # itself does not serve auth.
+      - key: BETTER_AUTH_SECRET
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: UPSTASH_REDIS_URL
+        sync: false
+      - key: UPSTASH_REDIS_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: WORKER_CONCURRENCY
+        value: "2"

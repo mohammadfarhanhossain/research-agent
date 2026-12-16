@@ -21,7 +21,7 @@ be architected for future SaaS multi-tenancy.
 
 - TypeScript, Node.js, pnpm workspaces
 - Next.js App Router
-- Tailwind CSS, shadcn/ui, Tiptap
+- Tailwind CSS (shadcn/ui and Tiptap are planned additions, not yet installed — manuscript content is Tiptap-compatible JSON)
 - PostgreSQL, Drizzle ORM, pgvector
 - Better Auth
 - LangGraph.js, OpenAI API
@@ -29,7 +29,7 @@ be architected for future SaaS multi-tenancy.
 - Cloudflare R2 (file storage)
 - Academic APIs: OpenAlex, Semantic Scholar, Crossref, arXiv
 - Vitest, Playwright
-- Sentry (monitoring)
+- Sentry (monitoring; planned, not yet wired — no-ops until SENTRY_DSN is set)
 
 ## Engineering Rules
 

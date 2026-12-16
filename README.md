@@ -12,7 +12,7 @@ An AI-powered academic research workspace with evidence-grounded writing and hum
 
 ## Stack
 
-TypeScript · Next.js App Router · Tailwind + shadcn/ui · Tiptap · PostgreSQL + Drizzle + pgvector · Better Auth · LangGraph.js · OpenAI API · Cloudflare R2 · Vitest + Playwright
+TypeScript · Next.js App Router · Tailwind CSS (shadcn/ui & Tiptap editor planned, not yet installed — manuscript content is Tiptap-compatible JSON edited with plain Tailwind UI) · PostgreSQL + Drizzle + pgvector · Better Auth · LangGraph.js · OpenAI API · Cloudflare R2 · Vitest + Playwright
 
 ## Repository layout
 
