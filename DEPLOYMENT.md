@@ -142,9 +142,13 @@ Runs entirely on free plans; suitable for a demo/small team (5–10 users).
    with the Neon pooled `DATABASE_URL`), and copy the pooled connection
    string. Neon free (0.5 GB) is enough for the relational data.
 2. **Web — Vercel (free / Hobby):** import this GitHub repo
-   (production branch: `feat/workspace`), set **Root Directory** to
-   `apps/web` (`apps/web/vercel.json` pins the Next.js framework;
-   Vercel detects the pnpm workspace root for installs). Deploy.
+   (production branch: `feat/workspace`) with **Root Directory** left at
+   the repo root. The root `vercel.json` uses Vercel services mode with a
+   single public `web` service rooted at `apps/web` (Next.js) and a
+   catch-all rewrite to it; Vercel detects the pnpm workspace root for
+   installs. There are no internal services or bindings: the web tier
+   talks to the worker only through the Redis queue (`REDIS_URL` /
+   Upstash env vars), never over HTTP. Deploy.
 3. **Environment variables (Vercel dashboard → Settings → Environment Variables):**
    - `DATABASE_URL` — Neon pooled connection string (required)
    - `BETTER_AUTH_SECRET` — long random secret (required)
